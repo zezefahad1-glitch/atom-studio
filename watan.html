@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كلمتان من القلب… بلغة الكيمياء</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#0B6B3A;--g2:#0E8448;--gold:#C9A227;--cream:#F7F3E8;--red:#C62828;--ink:#1d2b22}
+html,body{height:100%}
+body{font-family:"Segoe UI","Geeza Pro","Arial",sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;
+ background-image:linear-gradient(135deg,var(--g) 25%,transparent 25%),linear-gradient(225deg,var(--g) 25%,transparent 25%);background-size:28px 28px;background-repeat:repeat-x}
+.wrap{max-width:1400px;margin:0 auto;padding:4.5vh 3vw 3vh;text-align:center}
+.kick{display:inline-block;background:var(--g);color:#fff;font-size:clamp(13px,1.4vw,20px);padding:.35em 1.2em;border-radius:2em}
+h1{font-size:clamp(26px,4.2vw,62px);color:var(--g);margin:.35em 0 .15em}
+.sub{font-size:clamp(13px,1.5vw,22px);color:#6b5a3a;margin-bottom:3.2vh}
+.rw{display:flex;align-items:center;justify-content:center;gap:2vw;margin-bottom:3vh}
+.lab{font-size:clamp(14px,1.6vw,24px);font-weight:800;color:var(--gold);width:9vw;min-width:80px}
+.row{display:flex;gap:1.3vw;flex-wrap:nowrap}
+.col{display:flex;flex-direction:column;align-items:center;gap:1.2vh}
+.card{width:clamp(78px,9.2vw,150px);aspect-ratio:3/4;perspective:900px;cursor:pointer}
+.inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.card.open .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.front{background:var(--g);color:#fff;border:3px solid var(--gold);box-shadow:0 6px 0 rgba(11,107,58,.25)}
+.front b{font-size:clamp(30px,3.6vw,58px);font-weight:900}
+.front small{font-size:clamp(9px,.9vw,13px);opacity:.85;margin-top:.2em}
+.back{background:#FFFDF6;border:3px solid var(--g);transform:rotateY(180deg);padding:6% 6%}
+.back .z{position:absolute;top:6px;left:9px;font-size:clamp(10px,1vw,16px);font-weight:800;color:var(--red)}
+.back .sym{position:absolute;top:6px;right:9px;font-size:clamp(10px,1vw,16px);font-weight:800;color:var(--g);direction:ltr}
+.back .nm{font-size:clamp(14px,1.55vw,24px);font-weight:900;margin-top:10%}
+.back .nm em{font-style:normal;color:var(--gold)}
+.back .v{font-size:clamp(12px,1.3vw,20px);font-weight:800;color:var(--g);margin-top:.3em}
+.back .s{font-size:clamp(8px,.78vw,12px);color:#555;line-height:1.45;margin-top:.35em}
+.ltr{width:clamp(38px,3.8vw,62px);height:clamp(38px,3.8vw,62px);border-radius:50%;border:3px solid var(--gold);background:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,2.4vw,38px);font-weight:900;color:var(--g)}
+.ltr span{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) .55s}
+.card.open + .ltr span{transform:scale(1)}
+.bar{display:flex;gap:12px;justify-content:center;margin-top:1vh}
+button{font:inherit;font-size:clamp(12px,1.1vw,17px);font-weight:700;border:0;border-radius:2em;padding:.55em 1.4em;cursor:pointer}
+.b1{background:var(--g);color:#fff}.b2{background:#fff;color:var(--g);border:2px solid var(--g)}
+#reveal{position:fixed;inset:0;background:rgba(11,107,58,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;opacity:0;pointer-events:none;transition:opacity .6s;z-index:5}
+#reveal.on{opacity:1;pointer-events:auto}
+#reveal .big{font-size:clamp(48px,10vw,170px);font-weight:900;letter-spacing:.02em;text-shadow:0 6px 0 rgba(0,0,0,.18)}
+#reveal .big span{color:var(--gold)}
+#reveal .t{font-size:clamp(16px,2vw,30px);margin-top:.6em;opacity:.95}
+#reveal .flag{font-size:clamp(40px,6vw,90px);margin-bottom:.2em}
+#reveal button{margin-top:2.2em}
+.conf{position:fixed;top:-20px;width:12px;height:18px;z-index:6;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.hint{font-size:clamp(11px,1vw,15px);color:#6b5a3a;margin-top:1.2vh}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="kick">ورشة «كيمياء تُطرَّز فنّاً»</span>
+  <h1>كلمتان من القلب… بلغة الكيمياء 🇸🇦</h1>
+  <p class="sub">قولي رقمكِ… واقلبي بطاقة عنصركِ، ثم اكتشفي الكلمتين من أول حرفٍ في كل اسم</p>
+  <div class="rw"><span class="lab">الكلمة الأولى</span><div class="row" id="r1"></div></div>
+  <div class="rw"><span class="lab">الكلمة الثانية</span><div class="row" id="r2"></div></div>
+  <div class="bar"><button class="b1" id="all">اقلبي الكل</button><button class="b2" id="reset">إعادة</button></div>
+</div>
+<div id="reveal">
+  <div class="flag">🇸🇦</div>
+  <div class="big">مملكتي… <span>فخر</span></div>
+  <div class="t">وطنٌ تتجاذب فيه القلوب كما تتجاذب الذرات</div>
+  <button class="b2" id="close">رجوع للوحة</button>
+</div>
+<script>
+const W1=[["Mg","12","مغنيسيوم","التألّق","يشتعل بلهبٍ أبيض ساطع"],["Mn","25","منغنيز","القوة","يمنح الفولاذ صلابته"],["Li","3","ليثيوم","الطاقة","قلب البطاريات الحديثة"],["C","6","كربون","التنوّع","من عنصرٍ واحد: ماسٌ وجرافيت"],["Ti","22","تيتانيوم","الثبات","قويٌّ خفيف لا يصدأ"],["I","53","يود","الطموح","يتسامى من الصلب إلى الغاز مباشرة"]];
+const W2=[["Ag","47","فضة","التميّز","أفضل العناصر توصيلاً للكهرباء"],["Zn","30","خارصين","الحماية","يحمي الحديد من الصدأ"],["Pb","82","رصاص","الحصانة","يحجب الأشعة الضارة"]];
+const total=W1.length+W2.length;
+function build(list,el){list.forEach(e=>{
+  const col=document.createElement('div');col.className='col';
+  const first=e[2][0], rest=e[2].slice(1);
+  col.innerHTML=`<div class="card"><div class="inner"><div class="face front"><b>${e[1]}</b><small>العدد الذري</small></div>
+  <div class="face back"><span class="z">${e[1]}</span><span class="sym">${e[0]}</span><div class="nm"><em>${first}‍</em>‍${rest}</div><div class="v">${e[3]}</div><div class="s">${e[4]}</div></div></div></div>
+  <div class="ltr"><span>${first}</span></div>`;
+  col.querySelector('.card').addEventListener('click',ev=>{ev.currentTarget.classList.toggle('open');check();});
+  el.appendChild(col);});}
+build(W1,document.getElementById('r1'));build(W2,document.getElementById('r2'));
+let shown=false;
+function check(){const n=document.querySelectorAll('.card.open').length;
+  if(n===total&&!shown){shown=true;setTimeout(()=>{document.getElementById('reveal').classList.add('on');confetti();},1500);}}
+function confetti(){const cols=['#0B6B3A','#C9A227','#ffffff','#0E8448'];
+  for(let i=0;i<120;i++){const c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'vw';
+   c.style.background=cols[i%4];c.style.animationDuration=(2.5+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*1.2)+'s';
+   c.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(c);setTimeout(()=>c.remove(),7000);}}
+document.getElementById('all').onclick=()=>{document.querySelectorAll('.card').forEach((c,i)=>setTimeout(()=>{c.classList.add('open');check();},i*250));};
+document.getElementById('reset').onclick=()=>{document.querySelectorAll('.card').forEach(c=>c.classList.remove('open'));shown=false;document.getElementById('reveal').classList.remove('on');};
+document.getElementById('close').onclick=()=>document.getElementById('reveal').classList.remove('on');
+</script>
+</body>
+</html>
